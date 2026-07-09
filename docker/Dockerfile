@@ -24,6 +24,10 @@ ENV PUPPETEER_CACHE_DIR=/app/.puppeteer_cache
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 
+# pnpmの制限（allowBuilds）により自動インストールがブロックされるため、手動でChromiumをダウンロードする
+RUN pnpm dlx puppeteer browsers install chrome
+
+
 # ソースコード全体のコピーとビルド
 COPY tsconfig.json ./
 COPY src/ ./src/
