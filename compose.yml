@@ -7,7 +7,7 @@ services:
     ports:
       - "7854:7854"
     volumes:
-      - redis_data:/data
+      - ./redis_data:/data
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
